@@ -1,0 +1,298 @@
+# Entry 002 — Electrical Fundamentals of Switching Converters
+
+**Project:** Buck-Boost Converter Development  
+**Learning Phase:** Phase 1 — Fundamentals  
+**Section:** 1.2 — Electrical Fundamentals  
+**Status:** In Progress
+
+## 1. Introduction
+
+In Entry 001, I explored the basic topologies and operating principles of buck and boost converters. I learned how switching, inductors, capacitors, and diodes work together to step voltage down or up.
+
+This entry builds on those concepts by examining the electrical fundamentals behind switching converters.
+
+The goal is to understand how individual components behave during switching, how switching frequency and duty cycle affect converter operation, and how feedback is used to maintain a stable output voltage.
+
+## 2. Inductors and Their Behaviour During Switching
+
+An inductor is an electrical component that stores energy in a magnetic field when current flows through it.
+
+Unlike a resistor, an inductor does not immediately allow its current to change. Instead, it opposes changes in current.
+
+Its fundamental relationship is:
+
+V_L = L * (dI_L/dt)
+
+Where:
+
+- V_L = Voltage across the inductor (V)
+- L = Inductance (H)
+- dI_L / dt = Rate of change of current (A/s)
+
+### 2.1 When the Inductor Is Energized
+
+When a voltage is applied across an inductor, its current begins increasing over time.
+
+The rate of increase depends on the applied voltage and inductance.
+
+- Higher applied voltage produces a faster current increase.
+- Higher inductance produces a slower current increase.
+
+The energy stored in an inductor is:
+
+E_L = 1/2 * L * (I_L)^2
+
+This energy is stored in its magnetic field.
+
+### 2.2 When the Inductor Releases Energy
+
+When the switching state changes, the inductor attempts to maintain its existing current.
+
+Its magnetic field begins collapsing, releasing stored energy into the surrounding circuit.
+
+The inductor can therefore continue supplying current even when the original energy source is disconnected from its path.
+
+This behaviour is fundamental to both buck and boost converters.
+
+## 3. Capacitor Charging and Discharging
+
+A capacitor stores electrical energy in an electric field between two conductive plates separated by an insulating material.
+
+Its fundamental relationship is:
+
+
+I_C = C dV_V/dt
+
+Where:
+
+- I_C = Capacitor current (A)
+- C = Capacitance (F)
+- dV_V/dt = Rate of change of capacitor voltage (V/s)
+
+### 3.1 Charging
+
+When current flows into a capacitor, electrical charge accumulates on its plates, increasing its voltage.
+
+A capacitor's voltage cannot change instantaneously under normal finite-current conditions.
+
+### 3.2 Discharging
+
+When a capacitor supplies current to a load, its stored energy decreases and its voltage drops.
+
+In a switching converter, the capacitor helps maintain a relatively stable output voltage while the switching circuit repeatedly changes between operating states.
+
+### 3.3 Energy Stored in a Capacitor
+
+E_C = 1/2 * C * (V_C)^2
+
+The capacitor works alongside the inductor to reduce fluctuations in the converter's output.
+
+## 4. MOSFET Switching Operation
+
+A MOSFET (Metal-Oxide-Semiconductor Field-Effect Transistor) is a semiconductor device commonly used as an electronic switch in switching converters.
+
+Rather than continuously controlling voltage like a variable resistor, a MOSFET is generally operated between two main states.
+
+| State | Behaviour |
+|---|---|
+| ON | Conducts current with relatively low resistance |
+| OFF | Blocks current, ideally behaving like an open circuit |
+
+The MOSFET is controlled through its gate voltage.
+
+### 4.1 ON State
+
+When sufficient gate-to-source voltage is applied, the MOSFET turns on.
+
+Current can flow through its drain-source channel.
+
+In a converter, this allows energy to be transferred through a particular path, depending on the topology.
+
+### 4.2 OFF State
+
+When the gate voltage is removed or reduced below its required threshold, the MOSFET turns off.
+
+The MOSFET blocks current through its channel.
+
+However, the inductor may still have stored energy and current flowing through another available path, such as a diode or another switching device.
+
+### 4.3 Why Switching Is Used
+
+Switching allows converters to regulate electrical energy without relying on continuously dissipating excess energy as heat.
+
+In practice, MOSFETs have conduction and switching losses, but operating them efficiently between ON and OFF states helps achieve high conversion efficiency.
+
+## 5. PWM and Duty Cycle
+
+PWM stands for Pulse Width Modulation.
+
+It is a technique used to control the amount of time a switching device remains ON during each switching period.
+
+Instead of continuously changing the voltage supplied to a MOSFET's gate, PWM repeatedly switches it ON and OFF.
+
+### 5.1 Understanding Duty Cycle
+
+Duty cycle represents the percentage of one switching period during which the MOSFET remains ON.
+
+D = (T_ON / T) * 100%
+
+Where:
+
+- D = Duty cycle
+- T_ON = ON time
+- T = Total switching period
+
+
+### 5.2 Relationship Between Duty Cycle and Output Voltage
+
+For an ideal buck converter operating in continuous conduction mode:
+
+V_OUT = D * V_IN
+
+For an ideal boost converter operating in continuous conduction mode:
+
+V_OUT = V_IN / (1 - D)
+
+These equations demonstrate how changing the duty cycle affects the output voltage.
+
+**Important:** These are idealized relationships. Real converters experience voltage drops, switching losses, and other non-ideal effects.
+
+## 6. Switching Frequency
+
+Switching frequency describes how many complete ON/OFF switching cycles occur every second.
+
+It is measured in Hertz (Hz).
+
+f_s = 1 / T
+
+Where:
+
+- f_s = Switching frequency (Hz)
+- T = Switching period (s)
+
+For example, a switching frequency of 100 kHz means the converter completes 100,000 switching cycles every second.
+
+### 6.1 Why Switching Frequency Matters
+
+Switching frequency affects several characteristics of a converter:
+
+- **Inductor ripple current:** Increasing switching frequency generally reduces the change in inductor current per cycle, assuming other operating conditions remain constant.
+- **Voltage ripple:** Higher switching frequency can reduce output ripple.
+- **Efficiency:** Higher frequencies can increase switching losses.
+- **Component selection:** Switching frequency influences the required inductance, capacitance, and switching-device characteristics.
+
+Selecting an appropriate switching frequency involves balancing efficiency, component size, ripple, and thermal performance.
+
+## 7. Voltage Feedback and Closed-Loop Regulation
+
+A switching converter needs to maintain a stable output voltage even when its input voltage or load changes.
+
+This is achieved using feedback control.
+
+### 7.1 Open-Loop Operation
+
+In an open-loop system, the converter operates using a predetermined duty cycle without measuring and correcting the output voltage.
+
+For example, a buck converter may be programmed with a fixed 50% duty cycle.
+
+However, if the input voltage or load changes, the output voltage may no longer match the desired value.
+
+### 7.2 Closed-Loop Operation
+
+A closed-loop converter continuously monitors its output voltage and adjusts its switching behaviour to maintain the desired output.
+
+The basic process is:
+
+1. A voltage sensor measures the output voltage.
+2. The measured voltage is compared with the desired reference voltage.
+3. The controller calculates the difference between the two values.
+4. The controller adjusts the PWM duty cycle.
+5. The converter changes its energy transfer to bring the output voltage closer to the reference.
+
+The difference between the reference and measured voltage is called the error voltage.
+
+V_ERROR = V_REF - V_OUT
+
+For example, if the desired output is 12 V but the measured output is 11 V, the controller detects a 1 V error and adjusts the switching operation accordingly.
+
+The exact duty-cycle adjustment depends on the converter topology and operating conditions.
+
+### 7.3 Why Feedback Is Important
+
+Feedback allows the converter to respond to changing operating conditions.
+
+This is particularly important in a buck-boost converter, where the input voltage may vary and the converter must maintain a consistent output.
+
+## 8. Ripple Current and Voltage Ripple
+
+Switching converters do not produce perfectly constant current and voltage.
+
+Because the switching devices repeatedly turn ON and OFF, small fluctuations occur during each switching cycle.
+
+These fluctuations are known as ripple.
+
+### 8.1 Inductor Ripple Current
+
+Inductor current generally increases and decreases during each switching period.
+
+The difference between its maximum and minimum current is the peak-to-peak ripple current.
+
+ΔI_L = I_L(MAX) - I_L(MIN)
+
+For an ideal buck converter during its ON state:
+
+ΔI_L = [ (V_IN - V_OUT) / L ] * T_ON
+
+This demonstrates that inductor ripple current depends on the voltage across the inductor, its inductance, and the duration of the switching interval.
+
+### 8.2 Output Voltage Ripple
+
+Output voltage ripple refers to the small variation in output voltage around its intended average value.
+
+The output capacitor helps reduce this fluctuation by charging and discharging as the converter operates.
+
+Voltage ripple can be influenced by:
+
+- Capacitance value.
+- Capacitor equivalent series resistance (ESR).
+- Inductor ripple current.
+- Switching frequency.
+- Load current.
+
+A smaller output voltage ripple is generally desirable because it provides a more stable voltage to the connected load.
+
+## 9. Summary
+
+This section introduces the electrical principles that explain how switching converters operate.
+
+| Concept | Main Function |
+|---|---|
+| Inductor | Stores and releases energy through a magnetic field |
+| Capacitor | Stores electrical energy and helps stabilize voltage |
+| MOSFET | Controls the flow of electrical current through switching |
+| PWM | Controls the ON/OFF timing of the switching device |
+| Duty Cycle | Determines the proportion of time a switch remains ON |
+| Switching Frequency | Determines how many switching cycles occur per second |
+| Voltage Feedback | Measures output voltage and enables automatic correction |
+| Ripple Current | Describes fluctuations in inductor current |
+| Voltage Ripple | Describes fluctuations in output voltage |
+
+Understanding these fundamentals is necessary before moving on to practical converter design, component selection, and circuit simulation.
+
+## 10. Next Steps
+
+After completing this section, the next stage will involve examining actual buck-boost converter circuits and understanding how theoretical electrical principles translate into practical component choices.
+
+Topics to investigate include:
+
+- Buck-boost converter topologies.
+- Inductor and capacitor sizing.
+- MOSFET and diode selection.
+- Current and voltage ratings.
+- Component losses and efficiency.
+- Circuit simulation and waveform analysis.
+
+**Learning progression:**
+- [x] 1.1 — Understanding Buck and Boost Converter Topologies
+- [ ] 1.2 — Electrical Fundamentals of Switching Converters
+- [ ] 1.3 — Practical Circuit Analysis and Component Selection
