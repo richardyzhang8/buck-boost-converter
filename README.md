@@ -26,10 +26,10 @@ Rather than treating the converter as a black-box circuit, the objective is to u
 - [x] Electrical fundamentals
 - [x] Buck converter operating principles
 - [x] Boost converter operating principles
-- [ ] Buck-boost converter analysis
-- [ ] Converter design calculations
+- [x] Buck-boost converter analysis
+- [x] Converter design calculations
 - [ ] Circuit simulation
-- [ ] PCB design
+- [x] PCB design
 - [ ] Hardware implementation
 - [ ] Testing and performance evaluation
 
