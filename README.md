@@ -1,49 +1,41 @@
-# Buck-Boost Converter Development
-
-An electrical engineering project focused on understanding, designing, simulating, and developing a DC-DC buck-boost converter.
-
-## Project Overview
-
-This project explores the fundamental principles of switching power electronics through the development of a buck-boost converter.
-
-The project begins with the study of passive components and semiconductor switching behaviour, progressing toward converter topology analysis, circuit simulation, hardware implementation, and performance evaluation.
-
-Rather than treating the converter as a black-box circuit, the objective is to understand the underlying electrical principles, energy transfer mechanisms, and design considerations that determine its operation.
-
-## Project Objectives
-
-- Understand the electrical characteristics of inductors and capacitors.
-- Analyze MOSFET switching and PWM control.
-- Understand buck and boost converter operating principles.
-- Derive voltage conversion relationships.
-- Analyze inductor current and output voltage ripple.
-- Simulate converter operation under different operating conditions.
-- Design and implement a functional converter.
-- Evaluate efficiency, stability, and real-world performance.
-
-## Development Roadmap
-
-- [x] Electrical fundamentals
-- [x] Buck converter operating principles
-- [x] Boost converter operating principles
-- [x] Buck-boost converter analysis
-- [x] Converter design calculations
-- [ ] Circuit simulation
-- [x] PCB design
-- [ ] Hardware implementation
-- [ ] Testing and performance evaluation
-
-## Documentation
-
-Detailed explanations, calculations, diagrams, and development notes are organized into individual learning modules throughout this repository.
-
-## Tools and Technologies
-
-*To be updated as the project progresses.*
-
-- Git and GitHub
-- LTspice
-- Altium Designer
-- Oscilloscope and digital multimeter
-- Embedded control hardware (planned)
-
+# Four-switch buck-boost converter
+ 
+A non-inverting DC-DC converter with an adjustable output above or below its input, built around the Analog Devices LT8390 and designed in Altium Designer.
+ 
+> **Status: preliminary.** The schematic is in progress. Nothing has been simulated, built or measured yet.
+ 
+## Target specifications
+ 
+| Parameter | Target |
+|---|---|
+| Input voltage | 5-12 V DC |
+| Output voltage | 3-15 V DC, adjustable |
+| Output current | Smaller of 1 A and 10 W / Vout |
+| Output power | 10 W maximum |
+| Switching frequency | 300 kHz |
+| Efficiency (9 V in, 12 V out, 0.5 A) | at least 85% |
+| Output ripple | under 100 mV peak-to-peak, 20 MHz bandwidth |
+| Load step (proposed) | 25-75% of rated current at 1 A/us: within 5%, recovers to 2% in under 500 us |
+| Component temperature (proposed) | case at most 85 C at 25 C ambient, full load, 30 minutes |
+ 
+## Design summary
+ 
+- Power stage: 4 x SiSA88DN N-channel MOSFETs, 15 uH inductor, 12 mOhm inductor sense resistor
+- Output voltage: Vout = 1.00 V x (1 + 100k / (6.98k + RV1)), about 2.76 to 15.3 V
+- Output current limit: about 1 A (0.1 Ohm shunt)
+- Undervoltage lockout: on near 4.6 V, off near 4.3 V
+ 
+## Known limitations
+ 
+- The 10 W limit is not enforced by hardware above 10 V output.
+- No reverse input polarity protection.
+- Compensation (27k, 4.7 nF, 100 pF) is an untuned starting point.
+ 
+## Open items
+- [ ] LTspice simulation
+- [ ] Verify footprints, lay out PCB, run DRC
+- [ ] Order and bench test
+ 
+## First power-up (hardware)
+ 
+Start from a bench supply at 5 V with a 100-200 mA current limit, no load, and RV1 at 50k (lowest output). Check INTVCC (about 5 V) and VOUT before raising the limit.
